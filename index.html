@@ -109,10 +109,12 @@ body[data-dens=compact]{--dp:5px}body[data-dens=roomy]{--dp:14px}
 .pc span{display:block;font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wl{font-size:22px;font-weight:700;line-height:1.25;margin-bottom:6px}
 /* pasek i toast */
-#tabs{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);border-radius:32px;padding:6px;z-index:5}
-#tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 7px;font-size:10.5px;color:var(--mut);border-radius:26px}
-#tabs svg{width:23px;height:23px}
-#tabs button.on{color:var(--accent);background:rgba(128,128,128,.17)}
+#tabs{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:2px;border-radius:32px;padding:6px;z-index:5;overflow:hidden}
+#tabs button{flex:1 1 0;min-width:0;height:46px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);border-radius:26px;font-size:12px;font-weight:600;white-space:nowrap;transition:flex-grow .25s,background .2s,color .2s}
+#tabs svg{width:23px;height:23px;flex:none}
+#tabs span{display:none;overflow:hidden;text-overflow:ellipsis}
+#tabs button.on{flex-grow:3.2;color:var(--accent);background:rgba(128,128,128,.2);padding:0 8px}
+#tabs button.on span{display:block}
 #mini{position:fixed;left:14px;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));border-radius:26px;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 8px;z-index:4}
 #mini img{width:44px;height:44px;border-radius:calc(var(--r)*.7);object-fit:cover}
 #mini div{flex:1;min-width:0;font-size:14px}#mini b,#mini span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -145,6 +147,28 @@ code{background:rgba(128,128,128,.2);padding:2px 6px;border-radius:5px;font-size
 #sheet .t{font-size:14px;color:var(--mut);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sheet button{display:block;width:100%;text-align:left;padding:15px 2px;font-size:16px;border-bottom:1px solid rgba(128,128,128,.2)}
 #sheet button:last-child{border:0;color:var(--mut)}
+/* strona Start */
+.hh{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 22px}
+.hh h2{margin:0;font-size:34px;line-height:1.08}
+.hh p{font-size:14px;color:var(--mut);margin-bottom:6px;text-transform:capitalize}
+.rb{width:44px;height:44px;border-radius:50%}.rb svg{width:20px;height:20px}
+.wg{gap:14px}
+.w{padding:16px 18px}
+.wt{font-weight:600;margin-bottom:10px}
+[data-w=clock]{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+[data-w=clock] .bt{font-size:46px;font-weight:600;letter-spacing:-.035em}
+[data-w=sleep] .bt{font-size:30px}
+.nw img{width:64px;height:64px;border-radius:calc(var(--r)*1.1)}
+.nw b{font-size:16px}
+.pbtn{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#111}
+.pbtn svg{width:22px;height:22px}
+.mp{height:3px;border-radius:2px;background:rgba(128,128,128,.3);margin-top:14px;overflow:hidden}
+.mp i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s linear}
+.w .row img,.w .row i{width:44px;height:44px;border-radius:calc(var(--r)*.8)}
+.w .row{padding:7px 0}
+.hs{margin:0 -18px;padding:0 18px;gap:14px}
+.pc{width:120px}.pc img{width:120px;height:120px;border-radius:calc(var(--r)*1.2)}.pc span{font-size:13px;margin-top:8px}
+.wl{font-size:24px;font-weight:700;letter-spacing:-.015em}
 </style>
 </head>
 <body data-glass="on">
@@ -159,14 +183,14 @@ nothing:'Nic nie gra',hint:'Dotknij ▶, żeby włączyć muzykę na telefonie',
 lang:'Język',theme:'Motyw',glass:'Liquid glass',gblur:'Siła rozmycia szkła',accentMode:'Kolor akcentu',fromCover:'Z okładki',fixed:'Stały',custom:'Własny kolor',bg:'Tło',solid:'Jednolite',tint:'Zabarwione',blur:'Okładka',aurora:'Aurora',font:'Czcionka',cover:'Okładka',square:'Kwadrat',round:'Zaokrąglona',disc:'Płyta',csize:'Rozmiar okładki',radius:'Zaokrąglenie',dens:'Gęstość list',compact:'Ciasna',normal:'Normalna',roomy:'Luźna',prog:'Pasek postępu',thin:'Cienki',thick:'Gruby',shuf:'Losowo i powtarzanie',dev:'Nazwa urządzenia',lyr:'Pokazuj tekst piosenki',lysize:'Rozmiar tekstu',lyblur:'Rozmycie nieaktywnych linii',g_look:'Wygląd',g_player:'Odtwarzacz',g_lyrics:'Tekst piosenki',exp:'Kopiuj ustawienia',imp:'Wklej',rst:'Domyślne',out:'Wyloguj',copied:'Skopiowano',paste:'Wklej ustawienia',bad:'Nieprawidłowe dane',
 nodev:'Brak aktywnego urządzenia. Otwórz Spotify i włącz dowolny utwór.',prem:'Sterowanie wymaga konta Premium.',err:'Błąd ',startFirst:'Najpierw włącz coś w aplikacji Spotify',
 lyNone:'Brak tekstu dla tego utworu',lyLoad:'Szukam tekstu…',lyOff:'Włącz tekst w ustawieniach stylu',lyrics:'Tekst',qEmpty:'Kolejka jest pusta',
-w_clock:'Zegar',qbtn:'Kolejka',playOne:'Odtwórz tylko ten utwór',devPref:'Urządzenie do odtwarzania',devAuto:'Auto (telefon)',openingSp:'Otwieram Spotify… wróć tu za chwilę',waking:'Włączam muzykę na telefonie…',qSp:'Spotify',qMy:'Moja lista',qNote:'Spotify nie pozwala usuwać ani przestawiać swojej kolejki. Dotknij utworu, żeby do niego przeskoczyć. Edytowalna jest „Moja lista”.',back:'Wstecz',playAll:'Odtwórz',addQ:'Dodaj do kolejki Spotify',addMy:'Dodaj do mojej listy',added:'Dodano',listFull:'Lista może mieć maksymalnie 100 utworów',myEmpty:'Lista jest pusta. Dodaj utwory przyciskiem + przy utworze.',apply:'Zastosuj zmiany',clear:'Wyczyść',jumping:'Przechodzę…',trFail:'Nie udało się wczytać utworów. Przycisk Odtwórz nadal działa.',g_auto:'Autoplay',autoplay:'Autoplay po końcu kolejki',apMode:'Źródło',apArtist:'Ten sam wykonawca',apGenre:'Gatunek',apNote:'Zawsze z innych albumów niż aktualny.',w_sleep:'Wyłącznik czasowy',w_now:'Teraz gra',w_queue:'Następne',w_playlists:'Playlisty',w_lyric:'Tekst na żywo',
+w_clock:'Zegar',qbtn:'Kolejka',gMorning:'Dzień dobry',gDay:'Cześć',gEvening:'Dobry wieczór',gNight:'Dobrej nocy',helper:'Wybudzaj Spotify przez Skin Widgets (w tle)',playOne:'Odtwórz tylko ten utwór',devPref:'Urządzenie do odtwarzania',devAuto:'Auto (telefon)',openingSp:'Otwieram Spotify… wróć tu za chwilę',waking:'Włączam muzykę na telefonie…',qSp:'Spotify',qMy:'Moja lista',qNote:'Spotify nie pozwala usuwać ani przestawiać swojej kolejki. Dotknij utworu, żeby do niego przeskoczyć. Edytowalna jest „Moja lista”.',back:'Wstecz',playAll:'Odtwórz',addQ:'Dodaj do kolejki Spotify',addMy:'Dodaj do mojej listy',added:'Dodano',listFull:'Lista może mieć maksymalnie 100 utworów',myEmpty:'Lista jest pusta. Dodaj utwory przyciskiem + przy utworze.',apply:'Zastosuj zmiany',clear:'Wyczyść',jumping:'Przechodzę…',trFail:'Nie udało się wczytać utworów. Przycisk Odtwórz nadal działa.',g_auto:'Autoplay',autoplay:'Autoplay po końcu kolejki',apMode:'Źródło',apArtist:'Ten sam wykonawca',apGenre:'Gatunek',apNote:'Zawsze z innych albumów niż aktualny.',w_sleep:'Wyłącznik czasowy',w_now:'Teraz gra',w_queue:'Następne',w_playlists:'Playlisty',w_lyric:'Tekst na żywo',
 setupSub:'Własny wygląd do Spotify. Dźwięk gra dalej w oficjalnej aplikacji, ta strona tylko ją steruje.',cidLabel:'Client ID z panelu Spotify for Developers',redirLabel:'Redirect URI do wpisania w panelu:',connect:'Połącz ze Spotify',enterCid:'Wpisz Client ID',loginFail:'Logowanie nie powiodło się'},
 en:{home:'Home',now:'Playing',lib:'Library',find:'Search',style:'Style',edit:'Edit',done:'Done',addw:'Add widget',cancel:'Cancel',off:'Off',
 nothing:'Nothing playing',hint:'Tap ▶ to start music on your phone',playingOn:'Playing on: ',loading:'Loading…',noPl:'No playlists.',plFail:"Couldn't load playlists.",ph:'Song, album or playlist',tracks:'Songs',albums:'Albums',playlists:'Playlists',sFail:'Search failed.',
 lang:'Language',theme:'Theme',glass:'Liquid glass',gblur:'Glass blur',accentMode:'Accent colour',fromCover:'From artwork',fixed:'Fixed',custom:'Custom colour',bg:'Background',solid:'Solid',tint:'Tinted',blur:'Artwork',aurora:'Aurora',font:'Font',cover:'Artwork',square:'Square',round:'Rounded',disc:'Vinyl',csize:'Artwork size',radius:'Corner radius',dens:'List density',compact:'Compact',normal:'Normal',roomy:'Roomy',prog:'Progress bar',thin:'Thin',thick:'Thick',shuf:'Shuffle & repeat',dev:'Device name',lyr:'Show lyrics',lysize:'Lyrics size',lyblur:'Blur inactive lines',g_look:'Look',g_player:'Player',g_lyrics:'Lyrics',exp:'Copy settings',imp:'Paste',rst:'Reset',out:'Log out',copied:'Copied',paste:'Paste settings',bad:'Invalid data',
 nodev:'No active device. Open Spotify and play any track.',prem:'Playback control needs Premium.',err:'Error ',startFirst:'Play something in the Spotify app first',
 lyNone:'No lyrics for this track',lyLoad:'Looking for lyrics…',lyOff:'Turn lyrics on in Style settings',lyrics:'Lyrics',qEmpty:'The queue is empty',
-w_clock:'Clock',qbtn:'Queue',playOne:'Play only this song',devPref:'Playback device',devAuto:'Auto (phone)',openingSp:'Opening Spotify… come back in a moment',waking:'Starting music on your phone…',qSp:'Spotify',qMy:'My list',qNote:"Spotify doesn't allow removing or reordering its queue. Tap a song to skip to it. “My list” is the editable one.",back:'Back',playAll:'Play',addQ:'Add to Spotify queue',addMy:'Add to my list',added:'Added',listFull:'The list can hold up to 100 songs',myEmpty:'The list is empty. Add songs with the + button next to a song.',apply:'Apply changes',clear:'Clear',jumping:'Skipping…',trFail:"Couldn't load the songs. The Play button still works.",g_auto:'Autoplay',autoplay:'Autoplay when the queue ends',apMode:'Source',apArtist:'Same artist',apGenre:'Genre',apNote:'Always from a different album than the current one.',w_sleep:'Sleep timer',w_now:'Now playing',w_queue:'Up next',w_playlists:'Playlists',w_lyric:'Live lyrics',
+w_clock:'Clock',qbtn:'Queue',gMorning:'Good morning',gDay:'Good afternoon',gEvening:'Good evening',gNight:'Good night',helper:'Wake Spotify via Skin Widgets (in background)',playOne:'Play only this song',devPref:'Playback device',devAuto:'Auto (phone)',openingSp:'Opening Spotify… come back in a moment',waking:'Starting music on your phone…',qSp:'Spotify',qMy:'My list',qNote:"Spotify doesn't allow removing or reordering its queue. Tap a song to skip to it. “My list” is the editable one.",back:'Back',playAll:'Play',addQ:'Add to Spotify queue',addMy:'Add to my list',added:'Added',listFull:'The list can hold up to 100 songs',myEmpty:'The list is empty. Add songs with the + button next to a song.',apply:'Apply changes',clear:'Clear',jumping:'Skipping…',trFail:"Couldn't load the songs. The Play button still works.",g_auto:'Autoplay',autoplay:'Autoplay when the queue ends',apMode:'Source',apArtist:'Same artist',apGenre:'Genre',apNote:'Always from a different album than the current one.',w_sleep:'Sleep timer',w_now:'Now playing',w_queue:'Up next',w_playlists:'Playlists',w_lyric:'Live lyrics',
 setupSub:'A custom look for Spotify. Audio keeps playing in the official app; this page only controls it.',cidLabel:'Client ID from the Spotify for Developers dashboard',redirLabel:'Redirect URI to enter in the dashboard:',connect:'Connect to Spotify',enterCid:'Enter the Client ID',loginFail:'Login failed'}};
 const t=k=>(T[S.lang]||T.pl)[k]??k;
 const THEMES={grafit:{n:['Grafit','Graphite'],bg:'#141414',fg:'#ececec',mut:'#8c8c8c',line:'#2b2b2b',card:'#1d1d1d'},
@@ -175,11 +199,11 @@ noc:{n:['Noc','Night'],bg:'#0d1218',fg:'#e4e9ef',mut:'#7b8794',line:'#222b35',ca
 mgla:{n:['Mgła','Mist'],bg:'#e7eaed',fg:'#16191c',mut:'#69727b',line:'#cdd2d7',card:'#dce0e4',light:1}};
 const FONTS={sans:['Sans','ui-sans-serif,system-ui,Roboto,sans-serif'],serif:['Serif','"Iowan Old Style","Palatino Linotype",Georgia,serif'],mono:['Mono','ui-monospace,"SF Mono",Menlo,monospace'],grot:['Grotesk','"Avenir Next","Helvetica Neue",Arial,sans-serif']};
 const DW={clock:1,sleep:1,now:2,queue:2,playlists:2,lyric:2},TITLED=['sleep','queue','playlists','lyric'];
-const DEF={v:2,lang:/^pl/i.test(navigator.language)?'pl':'en',theme:'grafit',glass:true,glassBlur:22,accentMode:'cover',accent:'#8fb3d9',bgMode:'aurora',font:'sans',cover:'round',coverSize:78,radius:10,dens:'normal',prog:'thin',showShuf:true,showDev:true,lyrics:true,lySize:30,lyBlur:true,autoplay:false,apMode:'artist',devId:'',
+const DEF={v:2,lang:/^pl/i.test(navigator.language)?'pl':'en',theme:'grafit',glass:true,glassBlur:22,accentMode:'cover',accent:'#8fb3d9',bgMode:'aurora',font:'sans',cover:'round',coverSize:78,radius:10,dens:'normal',prog:'thin',showShuf:true,showDev:true,lyrics:true,lySize:30,lyBlur:true,autoplay:false,apMode:'artist',devId:'',helper:true,
  widgets:[{id:'clock',w:1},{id:'sleep',w:1},{id:'now',w:2},{id:'queue',w:2}]};
 const saved=ls('skin.s')||{};let S={...DEF,...saved,widgets:structuredClone(saved.widgets||DEF.widgets)};
 if((saved.v||1)<2){S.v=2;S.glass=true;S.bgMode='aurora';ls('skin.s',S)}
-let cov=null,P=null,tAt=0,tab='now',drag=0,q='',LY={},lyOpen=false,lyLast=-2,lastTouch=0,Q=[],PL=null,edit=false,curId=null,qOpen=false,qMode='sp',apFor=null,apBusy=0,TR={},CT={};
+let cov=null,P=null,tAt=0,tab='now',drag=0,q='',LY={},lyLast=-2,lastTouch=0,Q=[],PL=null,edit=false,curId=null,qMode='sp',apFor=null,apBusy=0,TR={},CT={};
 const save=()=>ls('skin.s',S);
 /* ---------- wygląd ---------- */
 function apply(){
@@ -222,12 +246,15 @@ async function cmd(m,path,body,r){try{await api(path,{method:m,body:body&&JSON.s
    (domyślnie telefon), przenosimy na nie odtwarzanie i wznawiamy muzykę. Gdy telefon się nie zgłasza, otwieramy apkę Spotify. */
 let devBusy=0,wantWake=false,DEVS=[];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function openSpotify(){wantWake=true;location.href='intent://#Intent;scheme=spotify;package=com.spotify.music;end'}
-async function wake(){if(devBusy)return false;devBusy=1;
- try{toast(t('waking'));
+function openSpotify(){wantWake=true;
+ location.href=S.helper?'intent://wake#Intent;scheme=skinwidgets;package=com.skin.widgets;end':'intent://#Intent;scheme=spotify;package=com.spotify.music;end';wakeLater(0)}
+/* po wybudzeniu sprawdzamy co kilka sekund, czy telefon już się zgłosił; gdy tak, od razu przenosimy na niego muzykę */
+function wakeLater(n){setTimeout(async()=>{if(!wantWake)return;if(await wake(true))wantWake=false;else if(n<4)wakeLater(n+1);else wantWake=false},3500)}
+async function wake(q){if(devBusy)return false;devBusy=1;
+ try{if(!q)toast(t('waking'));
   const ds=(await api('/me/player/devices')).devices||[];
   const d=(S.devId&&ds.find(x=>x.id===S.devId))||ds.find(x=>x.type==='Smartphone')||ds.find(x=>x.is_active)||ds[0];
-  if(!d){toast(t('openingSp'));openSpotify();return null}
+  if(!d){if(q)return false;toast(t('openingSp'));openSpotify();return null}
   await api('/me/player',{method:'PUT',body:JSON.stringify({device_ids:[d.id],play:true})});
   await sleep(900);devBusy=0;await poll();return true}
  catch(e){toast(errMsg(e));return false}finally{devBusy=0}}
@@ -245,6 +272,7 @@ shuf:'<path class=s d="M3 7h3c5 0 5 10 10 10h5M3 17h3c1.6 0 2.7-.8 3.6-2M15 8c.9
 lyr:'<path class=s d="M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1h-8l-5 4v-4H5a1 1 0 01-1-1V6a1 1 0 011-1zM8 9h8M8 12h5"/>',close:'<path class=s d="M6 6l12 12M18 6L6 18"/>',q:'<path class=s d="M4 6h11M4 11h11M4 16h6"/><path class=f d="M15 14v7l6-3.5z"/>',
 home:'<path class=s d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z"/>',now:'<circle class=s cx=12 cy=12 r=9 /><path class=f d="M10 8.5v7l6-3.5z"/>',lib:'<path class=s d="M4 6h16M4 12h16M4 18h10"/>',
 find:'<circle class=s cx=11 cy=11 r=6.5 /><path class=s d="M16 16l4 4"/>',style:'<path class=s d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle class=s cx=16 cy=7 r=2 /><circle class=s cx=8 cy=17 r=2 />'};
+ico.lyrics=ico.lyr;ico.queue=ico.q;ico.edit='<path class=s d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>';
 const svg=n=>`<svg viewBox="0 0 24 24">${ico[n]}</svg>`;
 const img0=it=>(it.album||it).images?.[0]?.url||'';
 const names=it=>it.artists?.map(a=>a.name).join(', ')||it.show?.name||'';
@@ -269,10 +297,10 @@ function lyStep(force){const els=document.querySelectorAll('.ly');if(!els.length
 /* ---------- widgety ---------- */
 const sleepEnd=()=>+localStorage.getItem('skin.sleep')||0;
 const WG={
-clock:{h:()=>`<div class=bt id=wck></div><div class="mut sm" id=wcd></div>`,u(){const d=new Date(),l=S.lang==='pl'?'pl-PL':'en-GB';E('wck').textContent=d.toLocaleTimeString(l,{hour:'2-digit',minute:'2-digit'});E('wcd').textContent=d.toLocaleDateString(l,{weekday:'long',day:'numeric',month:'long'})}},
+clock:{h:()=>`<div class=bt id=wck></div>`,u(){const l=S.lang==='pl'?'pl-PL':'en-GB';E('wck').textContent=new Date().toLocaleTimeString(l,{hour:'2-digit',minute:'2-digit'})}},
 sleep:{h:()=>`<div class=bt id=wsl></div><div class=wr>${[15,30,60].map(m=>`<button class="chip g" data-sl=${m}>${m} min</button>`).join('')}<button class="chip g" data-sl=0>${t('cancel')}</button></div>`,u(){const e=sleepEnd();E('wsl').textContent=e>Date.now()?fmt(e-Date.now()):t('off')}},
-now:{h:()=>`<div class=nw><img id=wni alt=""><div><b id=wnt></b><span id=wna></span></div><button class=ib id=wnp></button></div>`,u(){const it=P?.item,u=it?img0(it):'',i=E('wni');
- E('wnt').textContent=it?it.name:t('nothing');E('wna').textContent=it?names(it):t('hint');if(i.dataset.u!==u){i.dataset.u=u;u?i.src=u:i.removeAttribute('src')}setH(E('wnp'),svg(P?.is_playing?'pause':'play'))}},
+now:{h:()=>`<div class=nw><img id=wni alt=""><div><b id=wnt></b><span id=wna></span></div><button class="ib pbtn" id=wnp></button></div><div class=mp><i id=wnpb></i></div>`,u(){const it=P?.item,u=it?img0(it):'',i=E('wni');
+ E('wnt').textContent=it?it.name:t('nothing');E('wna').textContent=it?names(it):t('hint');if(i.dataset.u!==u){i.dataset.u=u;u?i.src=u:i.removeAttribute('src')}setH(E('wnp'),svg(P?.is_playing?'pause':'play'));E('wnpb').style.width=it?Math.min(100,pos()/it.duration_ms*100)+'%':'0'}},
 queue:{h:()=>`<div id=wqb></div>`,u(){setH(E('wqb'),Q.length?Q.slice(0,5).map(x=>`<div class=row><img src="${esc(img0(x))}" alt="" loading=lazy><div><b>${esc(x.name)}</b><span>${esc(names(x))}</span></div></div>`).join(''):`<p class="mut sm">${t('qEmpty')}</p>`)}},
 playlists:{h:()=>`<div class=hs id=wpl></div>`,u(){if(!PL)return loadPL();setH(E('wpl'),PL.slice(0,12).map(p=>`<button class=pc data-ctx="${p.uri}"><img src="${esc(p.images?.[0]?.url||'')}" alt="" loading=lazy><span>${esc(p.name)}</span></button>`).join(''))}},
 lyric:{h:()=>`<div id=wly></div>`,u(){let h;const it=P?.item,L=it&&LY[it.id];
@@ -280,26 +308,27 @@ lyric:{h:()=>`<div id=wly></div>`,u(){let h;const it=P?.item,L=it&&LY[it.id];
  else if(L?.s==='sync'){const i=lyIdx();h=`<p class=wl>${esc(i>=0?L.lines[i].x||'♪':'')}</p><p class="mut sm">${esc(L.lines[i+1]?.x||'')}</p>`}
  else{h=`<p class="mut sm">${t(L&&L.s!=='load'?'lyNone':'lyLoad')}</p>`;if(!L)loadLy(it)}setH(E('wly'),h)}}};
 async function loadPL(){if(PL!==null)return;PL=[];try{PL=(await api('/me/playlists?limit=50')).items.filter(Boolean)}catch(e){}if(tab==='home')updW()}
-async function loadQ(){try{Q=((await api('/me/player/queue')).queue||[]).filter(Boolean)}catch(e){Q=[]}if(tab==='home')updW();if(qOpen&&tab==='now')drawQ()}
-function drawW(){E('wg').innerHTML=S.widgets.map((w,i)=>`<section class="w g${w.w===1?' h':''}">${edit||TITLED.includes(w.id)?`<div class=wt>${t('w_'+w.id)}</div>`:''}${WG[w.id].h()}${edit?`<div class=wc><button class="chip g" data-wm="${i}:-1">↑</button><button class="chip g" data-wm="${i}:1">↓</button><button class="chip g" data-wz=${i}>${w.w===1?'S':'L'}</button><button class="chip g" data-wr=${i}>✕</button></div>`:''}</section>`).join('');updW()}
+async function loadQ(){try{Q=((await api('/me/player/queue')).queue||[]).filter(Boolean)}catch(e){Q=[]}if(tab==='home')updW();if(tab==='queue')drawQ()}
+function drawW(){E('wg').innerHTML=S.widgets.map((w,i)=>`<section class="w g${w.w===1?' h':''}" data-w=${w.id}>${edit||TITLED.includes(w.id)?`<div class=wt>${t('w_'+w.id)}</div>`:''}${WG[w.id].h()}${edit?`<div class=wc><button class="chip g" data-wm="${i}:-1">↑</button><button class="chip g" data-wm="${i}:1">↓</button><button class="chip g" data-wz=${i}>${w.w===1?'S':'L'}</button><button class="chip g" data-wr=${i}>✕</button></div>`:''}</section>`).join('');updW()}
 function drawAdd(){const m=Object.keys(WG).filter(k=>!S.widgets.some(w=>w.id===k));E('wad').innerHTML=edit&&m.length?`<p class=grp>${t('addw')}</p><div class=wr>${m.map(k=>`<button class="chip g" data-wa=${k}>+ ${t('w_'+k)}</button>`).join('')}</div>`:''}
 function updW(){if(E('wg'))S.widgets.forEach(w=>WG[w.id].u())}
-function vHome(){E('app').innerHTML=`<div class=hd><h2>${t('home')}</h2><button class="chip g" id=ed>${t(edit?'done':'edit')}</button></div><div class=wg id=wg></div><div id=wad></div>`;drawW();drawAdd();loadQ()}
+function greet(){const h=new Date().getHours();return t(h<5?'gNight':h<12?'gMorning':h<18?'gDay':'gEvening')}
+function vHome(){const l=S.lang==='pl'?'pl-PL':'en-GB';
+ E('app').innerHTML=`<div class=hh><div><p>${new Date().toLocaleDateString(l,{weekday:'long',day:'numeric',month:'long'})}</p><h2>${greet()}</h2></div>${edit?`<button class="chip g" id=ed>${t('done')}</button>`:`<button class="ib g rb" id=ed aria-label="${t('edit')}">${svg('edit')}</button>`}</div><div class=wg id=wg></div><div id=wad></div>`;drawW();drawAdd();loadQ()}
 /* ---------- widoki ---------- */
-function show(k){tab=k;[...E('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===k));({home:vHome,now:vNow,lib:vLib,find:vFind,style:()=>{vStyle();loadDevs()}})[k]();fills();upd();scrollTo(0,0)}
-function vNow(){if(qOpen)return vQueue();const ly=lyOpen&&S.lyrics;
- E('app').innerHTML=ly?`<div class="lyh g"><img id=cov alt="" crossorigin=anonymous><div><b id=ti></b><span id=ar></span></div><button class=ib id=pp></button><button class=ib id=lyx>${svg('close')}</button></div><div id=lys></div>`
+function show(k){if(k==='lyrics'&&!S.lyrics)k='now';tab=k;[...E('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===k));({home:vHome,now:vNow,lyrics:vNow,queue:vQueue,lib:vLib,find:vFind,style:()=>{vStyle();loadDevs()}})[k]();fills();upd();scrollTo(0,0)}
+function vNow(){const ly=tab==='lyrics';
+ E('app').innerHTML=ly?`<div class="lyh g"><img id=cov alt="" crossorigin=anonymous><div><b id=ti></b><span id=ar></span></div><button class=ib id=pp></button></div><div id=lys></div>`
  :`<p id=dev></p><div class=cov><img id=cov alt="" crossorigin=anonymous></div><h1 id=ti></h1><p id=ar class=mut></p>
 <div class=prog><input id=seek type=range min=0 max=1000 value=0><div class=tm><span id=t1>0:00</span><span id=t2>0:00</span></div></div>
-<div class=ctl><button class=opt id=shuf>${svg('shuf')}</button><button id=prev>${svg('prev')}</button><button class="big g" id=pp></button><button id=next>${svg('next')}</button><button class=opt id=rep>${svg('rep')}</button></div>
-<div class=bot>${S.lyrics?`<button class="chip g" id=lyb>${svg('lyr')}<span>${t('lyrics')}</span></button>`:''}<button class="chip g" id=qbtn>${svg('q')}<span>${t('qbtn')}</span></button></div>`;
+<div class=ctl><button class=opt id=shuf>${svg('shuf')}</button><button id=prev>${svg('prev')}</button><button class="big g" id=pp></button><button id=next>${svg('next')}</button><button class=opt id=rep>${svg('rep')}</button></div>`;
  wireCov();if(ly)drawLy()}
-function onTrack(it){remember(it);lyLast=-2;if(S.lyrics&&it.type!=='episode')loadLy(it);if(tab==='home'||qOpen)loadQ();if(E('lys'))drawLy()}
+function onTrack(it){remember(it);lyLast=-2;if(S.lyrics&&it.type!=='episode')loadLy(it);if(tab==='home'||tab==='queue')loadQ();if(E('lys'))drawLy()}
 function upd(){
  const it=P&&P.item,u=it?img0(it):'';document.body.dataset.play=P&&P.is_playing?1:0;
  if(upd.u!==u){upd.u=u;document.documentElement.style.setProperty('--cu',u?`url("${u}")`:'none')}
  if(it&&it.id!==curId){curId=it.id;onTrack(it)}
- const m=E('mini'),sm=!!it&&tab!=='now'&&!E('tabs').hidden;m.hidden=!sm;
+ const m=E('mini'),sm=!!it&&!['now','lyrics','queue'].includes(tab)&&!E('tabs').hidden;m.hidden=!sm;
  if(sm)setH(m,`<img src="${esc(u)}" alt=""><div><b>${esc(it.name)}</b><span>${esc(names(it))}</span></div><button class=ib id=mpp>${svg(P.is_playing?'pause':'play')}</button>`);
  if(E('ti')){E('ti').textContent=it?it.name:t('nothing');E('ar').textContent=it?names(it):t('hint');
   if(E('dev'))E('dev').textContent=P?.device&&S.showDev?t('playingOn')+P.device.name:'';
@@ -312,7 +341,7 @@ function tick(){if(tab==='home')updW();if(!P||!P.item)return;const s=E('seek');
  if(E('lys'))lyStep()}
 setInterval(tick,300);setInterval(()=>(!document.hidden||S.autoplay)&&!E('tabs').hidden&&poll(),4000);
 setInterval(()=>{const e=sleepEnd();if(e&&Date.now()>=e){localStorage.removeItem('skin.sleep');cmd('PUT','/me/player/pause')}},1000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden||E('tabs').hidden)return;poll();if(wantWake){wantWake=false;setTimeout(wake,1500)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||E('tabs').hidden)return;poll();if(wantWake)setTimeout(async()=>{if(await wake(true))wantWake=false},1500)});
 function fills(){document.querySelectorAll('input[type=range]').forEach(i=>i.style.setProperty('--p',(i.value-i.min)/(i.max-i.min||1)*100+'%'))}
 const rowH=(img,ti,su,a)=>`<button class=row ${a}>${img?`<img src="${esc(img)}" alt="" loading=lazy>`:'<i></i>'}<div><b>${esc(ti)}</b><span>${esc(su)}</span></div></button>`;
 async function vLib(){E('app').innerHTML=`<h2>${t('lib')}</h2><div id=l class="mut sm">${t('loading')}</div>`;
@@ -338,7 +367,7 @@ function vStyle(){const sc=scrollY,sw=['#8fb3d9','#d98f8f','#9bc49b','#d9c28f','
  ${row(t('csize'),rng('coverSize',40,90))}${row(t('radius'),rng('radius',0,24))}
  ${row(t('dens'),seg('dens',{compact:t('compact'),normal:t('normal'),roomy:t('roomy')}))}
  ${row(t('prog'),seg('prog',{thin:t('thin'),thick:t('thick')}))}
- ${row(t('devPref'),seg('devId',devOpt()))}${row(t('shuf'),tog('showShuf'))}${row(t('dev'),tog('showDev'))}
+ ${row(t('devPref'),seg('devId',devOpt()))}${row(t('helper'),tog('helper'))}${row(t('shuf'),tog('showShuf'))}${row(t('dev'),tog('showDev'))}
  <p class=grp>${t('g_lyrics')}</p>
  ${row(t('lyr'),tog('lyrics'))}${row(t('lysize'),rng('lySize',20,40))}${row(t('lyblur'),tog('lyBlur'))}
  <p class=grp>${t('g_auto')}</p>
@@ -351,7 +380,7 @@ function styleClick(b){const d=b.dataset;let ch=1;
  else if(b.id==='exp'){navigator.clipboard.writeText(JSON.stringify(S));toast(t('copied'));ch=0}
  else if(b.id==='imp'){const v=prompt(t('paste'));if(v!==null)try{S={...DEF,...JSON.parse(v)};S.widgets=S.widgets||structuredClone(DEF.widgets)}catch(x){toast(t('bad'))}ch=v!==null}
  else if(b.id==='out'){ls('skin.t',null);return boot()}else ch=0;
- if(!ch)return;if(d.t==='autoplay')apFor=null;save();apply();if(d.k==='lang')buildNav();if(S.lyrics&&P?.item)loadLy(P.item);vStyle()}
+ if(!ch)return;if(d.t==='autoplay')apFor=null;save();apply();if(d.k==='lang'||d.t==='lyrics')buildNav();if(S.lyrics&&P?.item)loadLy(P.item);vStyle()}
 E('app').addEventListener('click',e=>{
  const ly=e.target.closest('.ly');if(ly){const ms=+ly.dataset.ms;P.progress_ms=ms;tAt=Date.now();lyLast=-2;lastTouch=0;return cmd('PUT','/me/player/seek?position_ms='+ms)}
  const b=e.target.closest('button');if(!b){if(e.target.closest('.nw'))show('now');return}
@@ -362,8 +391,6 @@ E('app').addEventListener('click',e=>{
  if(id==='next')return cmd('POST','/me/player/next');if(id==='prev')return cmd('POST','/me/player/previous');
  if(id==='shuf'&&P)return cmd('PUT','/me/player/shuffle?state='+!P.shuffle_state);
  if(id==='rep'&&P)return cmd('PUT','/me/player/repeat?state='+({off:'context',context:'track',track:'off'})[P.repeat_state]);
- if(id==='lyb'||id==='lyx'){lyOpen=!lyOpen;qOpen=false;lastTouch=0;return show('now')}
- if(id==='qbtn'||id==='qx'){qOpen=!qOpen;lyOpen=false;return show('now')}
  if(d.open)return openDetail(d.open);
  if(d.back!==undefined)return show(tab);
  if(d.sheet)return sheet(d.sheet);
@@ -405,10 +432,10 @@ function sheet(u){const x=TR[u];if(!x)return;const s=E('sheet');s.hidden=false;
 async function qadd(u){try{await api('/me/player/queue?uri='+encodeURIComponent(u),{method:'POST'});toast(t('added'));setTimeout(loadQ,600)}catch(e){toast(errMsg(e))}}
 async function jump(n){toast(t('jumping'));try{for(let i=0;i<n;i++)await api('/me/player/next',{method:'POST'})}catch(e){toast(errMsg(e))}setTimeout(()=>{poll();loadQ()},500)}
 const myList=()=>ls('skin.list')||[],saveL=L=>ls('skin.list',L);
-function myAdd(u){const x=TR[u];if(!x)return;const L=myList();if(L.length>=100)return toast(t('listFull'));L.push(x);saveL(L);toast(t('added'));if(qOpen&&qMode==='my')drawQ()}
+function myAdd(u){const x=TR[u];if(!x)return;const L=myList();if(L.length>=100)return toast(t('listFull'));L.push(x);saveL(L);toast(t('added'));if(tab==='queue'&&qMode==='my')drawQ()}
 function myPlay(i,ms){const w=myList().slice(0,100);if(!w.length)return;const b={uris:w.map(x=>x.uri),offset:{position:i}};if(ms)b.position_ms=ms;return play(b)}
 function myApply(){const i=P?.item?myList().findIndex(x=>x.uri===P.item.uri):-1;myPlay(Math.max(i,0),i>=0?Math.round(pos()):0)}
-function vQueue(){E('app').innerHTML=`<div class="lyh g"><img id=cov alt="" crossorigin=anonymous><div><b id=ti></b><span id=ar></span></div><button class=ib id=pp></button><button class=ib id=qx>${svg('close')}</button></div>
+function vQueue(){E('app').innerHTML=`<div class="lyh g"><img id=cov alt="" crossorigin=anonymous><div><b id=ti></b><span id=ar></span></div><button class=ib id=pp></button></div>
  <div class=seg style="justify-content:flex-start;margin:16px 0 8px"><button data-qm=sp class="${qMode==='sp'?'on':''}">${t('qSp')}</button><button data-qm=my class="${qMode==='my'?'on':''}">${t('qMy')}</button></div><div id=qb></div>`;
  wireCov();drawQ();loadQ()}
 function drawQ(){const e=E('qb');if(!e)return;
@@ -432,8 +459,10 @@ async function autoplay(){const it=P?.item,a=it?.artists?.[0];if(!it||it.type!==
  for(const x of pick)await api('/me/player/queue?uri='+encodeURIComponent(x.uri),{method:'POST'});
  if(pick.length){ls('skin.apAlb',[...used,...pick.map(x=>x.album.id)].slice(-10));loadQ()}}
 /* ---------- start ---------- */
-const NAV=['home','now','lib','find','style'];
-function buildNav(){const n=E('tabs');n.hidden=false;n.innerHTML=NAV.map(k=>`<button data-t=${k}>${svg(k)}<span>${t(k)}</span></button>`).join('');n.querySelector(`[data-t=${tab}]`)?.classList.add('on')}
+const NAV=['home','now','lyrics','queue','lib','find','style'],NL={home:'home',now:'now',lyrics:'lyrics',queue:'qbtn',lib:'lib',find:'find',style:'style'};
+function buildNav(){const n=E('tabs');n.hidden=false;
+ n.innerHTML=NAV.filter(k=>k!=='lyrics'||S.lyrics).map(k=>`<button data-t=${k} aria-label="${t(NL[k])}">${svg(k)}<span>${t(NL[k])}</span></button>`).join('');
+ n.querySelector(`[data-t=${tab}]`)?.classList.add('on')}
 function setup(logged){E('tabs').hidden=true;E('mini').hidden=true;
  E('app').innerHTML=`<h2>Skin</h2><p class=mut style="line-height:1.5">${t('setupSub')}</p>
  ${logged?'':`<p class=grp>${t('cidLabel')}</p><input class="q g" id=cid placeholder="3f9a…" autocomplete=off value="${esc(CID()||'')}"><p class="sm mut">${t('redirLabel')}<br><code>${esc(redirect)}</code></p>`}
