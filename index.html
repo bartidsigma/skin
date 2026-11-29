@@ -169,11 +169,13 @@ code{background:rgba(128,128,128,.2);padding:2px 6px;border-radius:5px;font-size
 .hs{margin:0 -18px;padding:0 18px;gap:14px}
 .pc{width:120px}.pc img{width:120px;height:120px;border-radius:calc(var(--r)*1.2)}.pc span{font-size:13px;margin-top:8px}
 .wl{font-size:24px;font-weight:700;letter-spacing:-.015em}
+.vtag{text-align:center;font-size:12px;color:var(--mut);margin-top:26px;opacity:.8;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body data-glass="on">
 <div id="bg"><i></i><i></i></div><main id="app"></main><div id="mini" class="g" hidden></div><nav id="tabs" class="g" hidden></nav><div id="toast"></div><div id="sheet" hidden></div>
 <script>
+const VERSION='1.7.0',BUILT='2026-11-29';   // podbijaj przy każdej zmianie
 const E=id=>document.getElementById(id),ls=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const setH=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}};
@@ -183,15 +185,14 @@ nothing:'Nic nie gra',hint:'Dotknij ▶, żeby włączyć muzykę na telefonie',
 lang:'Język',theme:'Motyw',glass:'Liquid glass',gblur:'Siła rozmycia szkła',accentMode:'Kolor akcentu',fromCover:'Z okładki',fixed:'Stały',custom:'Własny kolor',bg:'Tło',solid:'Jednolite',tint:'Zabarwione',blur:'Okładka',aurora:'Aurora',font:'Czcionka',cover:'Okładka',square:'Kwadrat',round:'Zaokrąglona',disc:'Płyta',csize:'Rozmiar okładki',radius:'Zaokrąglenie',dens:'Gęstość list',compact:'Ciasna',normal:'Normalna',roomy:'Luźna',prog:'Pasek postępu',thin:'Cienki',thick:'Gruby',shuf:'Losowo i powtarzanie',dev:'Nazwa urządzenia',lyr:'Pokazuj tekst piosenki',lysize:'Rozmiar tekstu',lyblur:'Rozmycie nieaktywnych linii',g_look:'Wygląd',g_player:'Odtwarzacz',g_lyrics:'Tekst piosenki',exp:'Kopiuj ustawienia',imp:'Wklej',rst:'Domyślne',out:'Wyloguj',copied:'Skopiowano',paste:'Wklej ustawienia',bad:'Nieprawidłowe dane',
 nodev:'Brak aktywnego urządzenia. Otwórz Spotify i włącz dowolny utwór.',prem:'Sterowanie wymaga konta Premium.',err:'Błąd ',startFirst:'Najpierw włącz coś w aplikacji Spotify',
 lyNone:'Brak tekstu dla tego utworu',lyLoad:'Szukam tekstu…',lyOff:'Włącz tekst w ustawieniach stylu',lyrics:'Tekst',qEmpty:'Kolejka jest pusta',
-w_clock:'Zegar',qbtn:'Kolejka',gMorning:'Dzień dobry',gDay:'Cześć',gEvening:'Dobry wieczór',gNight:'Dobrej nocy',helper:'Wybudzaj Spotify przez Skin Widgets (w tle)',playOne:'Odtwórz tylko ten utwór',devPref:'Urządzenie do odtwarzania',devAuto:'Auto (telefon)',openingSp:'Otwieram Spotify… wróć tu za chwilę',waking:'Włączam muzykę na telefonie…',qSp:'Spotify',qMy:'Moja lista',qNote:'Spotify nie pozwala usuwać ani przestawiać swojej kolejki. Dotknij utworu, żeby do niego przeskoczyć. Edytowalna jest „Moja lista”.',back:'Wstecz',playAll:'Odtwórz',addQ:'Dodaj do kolejki Spotify',addMy:'Dodaj do mojej listy',added:'Dodano',listFull:'Lista może mieć maksymalnie 100 utworów',myEmpty:'Lista jest pusta. Dodaj utwory przyciskiem + przy utworze.',apply:'Zastosuj zmiany',clear:'Wyczyść',jumping:'Przechodzę…',trFail:'Nie udało się wczytać utworów. Przycisk Odtwórz nadal działa.',g_auto:'Autoplay',autoplay:'Autoplay po końcu kolejki',apMode:'Źródło',apArtist:'Ten sam wykonawca',apGenre:'Gatunek',apNote:'Zawsze z innych albumów niż aktualny.',w_sleep:'Wyłącznik czasowy',w_now:'Teraz gra',w_queue:'Następne',w_playlists:'Playlisty',w_lyric:'Tekst na żywo',
+w_clock:'Zegar',qbtn:'Kolejka',ver:'Wersja',chk:'Sprawdź aktualizację',checking:'Sprawdzam…',upToDate:'Masz najnowszą wersję',updFound:'Jest nowa wersja: ',updFail:'Nie udało się sprawdzić',gMorning:'Dzień dobry',gDay:'Cześć',gEvening:'Dobry wieczór',gNight:'Dobrej nocy',helper:'Wybudzaj Spotify przez Skin Widgets (w tle)',playOne:'Odtwórz tylko ten utwór',devPref:'Urządzenie do odtwarzania',devAuto:'Auto (telefon)',openingSp:'Otwieram Spotify… wróć tu za chwilę',waking:'Włączam muzykę na telefonie…',qSp:'Spotify',qMy:'Moja lista',qNote:'Spotify nie pozwala usuwać ani przestawiać swojej kolejki. Dotknij utworu, żeby do niego przeskoczyć. Edytowalna jest „Moja lista”.',back:'Wstecz',playAll:'Odtwórz',addQ:'Dodaj do kolejki Spotify',addMy:'Dodaj do mojej listy',added:'Dodano',listFull:'Lista może mieć maksymalnie 100 utworów',myEmpty:'Lista jest pusta. Dodaj utwory przyciskiem + przy utworze.',apply:'Zastosuj zmiany',clear:'Wyczyść',jumping:'Przechodzę…',trFail:'Nie udało się wczytać utworów. Przycisk Odtwórz nadal działa.',g_auto:'Autoplay',autoplay:'Autoplay po końcu kolejki',apMode:'Źródło',apArtist:'Ten sam wykonawca',apGenre:'Gatunek',apNote:'Zawsze z innych albumów niż aktualny.',w_sleep:'Wyłącznik czasowy',w_now:'Teraz gra',w_queue:'Następne',w_playlists:'Playlisty',w_lyric:'Tekst na żywo',
 setupSub:'Własny wygląd do Spotify. Dźwięk gra dalej w oficjalnej aplikacji, ta strona tylko ją steruje.',cidLabel:'Client ID z panelu Spotify for Developers',redirLabel:'Redirect URI do wpisania w panelu:',connect:'Połącz ze Spotify',enterCid:'Wpisz Client ID',loginFail:'Logowanie nie powiodło się'},
 en:{home:'Home',now:'Playing',lib:'Library',find:'Search',style:'Style',edit:'Edit',done:'Done',addw:'Add widget',cancel:'Cancel',off:'Off',
 nothing:'Nothing playing',hint:'Tap ▶ to start music on your phone',playingOn:'Playing on: ',loading:'Loading…',noPl:'No playlists.',plFail:"Couldn't load playlists.",ph:'Song, album or playlist',tracks:'Songs',albums:'Albums',playlists:'Playlists',sFail:'Search failed.',
 lang:'Language',theme:'Theme',glass:'Liquid glass',gblur:'Glass blur',accentMode:'Accent colour',fromCover:'From artwork',fixed:'Fixed',custom:'Custom colour',bg:'Background',solid:'Solid',tint:'Tinted',blur:'Artwork',aurora:'Aurora',font:'Font',cover:'Artwork',square:'Square',round:'Rounded',disc:'Vinyl',csize:'Artwork size',radius:'Corner radius',dens:'List density',compact:'Compact',normal:'Normal',roomy:'Roomy',prog:'Progress bar',thin:'Thin',thick:'Thick',shuf:'Shuffle & repeat',dev:'Device name',lyr:'Show lyrics',lysize:'Lyrics size',lyblur:'Blur inactive lines',g_look:'Look',g_player:'Player',g_lyrics:'Lyrics',exp:'Copy settings',imp:'Paste',rst:'Reset',out:'Log out',copied:'Copied',paste:'Paste settings',bad:'Invalid data',
 nodev:'No active device. Open Spotify and play any track.',prem:'Playback control needs Premium.',err:'Error ',startFirst:'Play something in the Spotify app first',
 lyNone:'No lyrics for this track',lyLoad:'Looking for lyrics…',lyOff:'Turn lyrics on in Style settings',lyrics:'Lyrics',qEmpty:'The queue is empty',
-w_clock:'Clock',qbtn:'Queue',gMorning:'Good morning, Sir',gDay:'Good afternoon, Sir',gEvening:'Good evening, Sir',gNight:'Good night, Sir'
- ',helper:'Wake Spotify via Skin Widgets (in background)',playOne:'Play only this song',devPref:'Playback device',devAuto:'Auto (phone)',openingSp:'Opening Spotify… come back in a moment',waking:'Starting music on your phone…',qSp:'Spotify',qMy:'My list',qNote:"Spotify doesn't allow removing or reordering its queue. Tap a song to skip to it. “My list” is the editable one.",back:'Back',playAll:'Play',addQ:'Add to Spotify queue',addMy:'Add to my list',added:'Added',listFull:'The list can hold up to 100 songs',myEmpty:'The list is empty. Add songs with the + button next to a song.',apply:'Apply changes',clear:'Clear',jumping:'Skipping…',trFail:"Couldn't load the songs. The Play button still works.",g_auto:'Autoplay',autoplay:'Autoplay when the queue ends',apMode:'Source',apArtist:'Same artist',apGenre:'Genre',apNote:'Always from a different album than the current one.',w_sleep:'Sleep timer',w_now:'Now playing',w_queue:'Up next',w_playlists:'Playlists',w_lyric:'Live lyrics',
+w_clock:'Clock',qbtn:'Queue',ver:'Version',chk:'Check for updates',checking:'Checking…',upToDate:'You are on the latest version',updFound:'New version available: ',updFail:"Couldn't check",gMorning:'Good morning',gDay:'Good afternoon',gEvening:'Good evening',gNight:'Good night',helper:'Wake Spotify via Skin Widgets (in background)',playOne:'Play only this song',devPref:'Playback device',devAuto:'Auto (phone)',openingSp:'Opening Spotify… come back in a moment',waking:'Starting music on your phone…',qSp:'Spotify',qMy:'My list',qNote:"Spotify doesn't allow removing or reordering its queue. Tap a song to skip to it. “My list” is the editable one.",back:'Back',playAll:'Play',addQ:'Add to Spotify queue',addMy:'Add to my list',added:'Added',listFull:'The list can hold up to 100 songs',myEmpty:'The list is empty. Add songs with the + button next to a song.',apply:'Apply changes',clear:'Clear',jumping:'Skipping…',trFail:"Couldn't load the songs. The Play button still works.",g_auto:'Autoplay',autoplay:'Autoplay when the queue ends',apMode:'Source',apArtist:'Same artist',apGenre:'Genre',apNote:'Always from a different album than the current one.',w_sleep:'Sleep timer',w_now:'Now playing',w_queue:'Up next',w_playlists:'Playlists',w_lyric:'Live lyrics',
 setupSub:'A custom look for Spotify. Audio keeps playing in the official app; this page only controls it.',cidLabel:'Client ID from the Spotify for Developers dashboard',redirLabel:'Redirect URI to enter in the dashboard:',connect:'Connect to Spotify',enterCid:'Enter the Client ID',loginFail:'Login failed'}};
 const t=k=>(T[S.lang]||T.pl)[k]??k;
 const THEMES={grafit:{n:['Grafit','Graphite'],bg:'#141414',fg:'#ececec',mut:'#8c8c8c',line:'#2b2b2b',card:'#1d1d1d'},
@@ -315,7 +316,7 @@ function drawAdd(){const m=Object.keys(WG).filter(k=>!S.widgets.some(w=>w.id===k
 function updW(){if(E('wg'))S.widgets.forEach(w=>WG[w.id].u())}
 function greet(){const h=new Date().getHours();return t(h<5?'gNight':h<12?'gMorning':h<18?'gDay':'gEvening')}
 function vHome(){const l=S.lang==='pl'?'pl-PL':'en-GB';
- E('app').innerHTML=`<div class=hh><div><p>${new Date().toLocaleDateString(l,{weekday:'long',day:'numeric',month:'long'})}</p><h2>${greet()}</h2></div>${edit?`<button class="chip g" id=ed>${t('done')}</button>`:`<button class="ib g rb" id=ed aria-label="${t('edit')}">${svg('edit')}</button>`}</div><div class=wg id=wg></div><div id=wad></div>`;drawW();drawAdd();loadQ()}
+ E('app').innerHTML=`<div class=hh><div><p>${new Date().toLocaleDateString(l,{weekday:'long',day:'numeric',month:'long'})}</p><h2>${greet()}</h2></div>${edit?`<button class="chip g" id=ed>${t('done')}</button>`:`<button class="ib g rb" id=ed aria-label="${t('edit')}">${svg('edit')}</button>`}</div><div class=wg id=wg></div><div id=wad></div><p class=vtag>${verText()}</p>`;drawW();drawAdd();loadQ()}
 /* ---------- widoki ---------- */
 function show(k){if(k==='lyrics'&&!S.lyrics)k='now';tab=k;[...E('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===k));({home:vHome,now:vNow,lyrics:vNow,queue:vQueue,lib:vLib,find:vFind,style:()=>{vStyle();loadDevs()}})[k]();fills();upd();scrollTo(0,0)}
 function vNow(){const ly=tab==='lyrics';
@@ -374,13 +375,14 @@ function vStyle(){const sc=scrollY,sw=['#8fb3d9','#d98f8f','#9bc49b','#d9c28f','
  <p class=grp>${t('g_auto')}</p>
  ${row(t('autoplay'),tog('autoplay'))}${row(t('apMode'),seg('apMode',{artist:t('apArtist'),genre:t('apGenre')}))}<p class="mut sm" style="padding-top:10px">${t('apNote')}</p>
  <div style="margin-top:22px"><button class="btn gh" id=exp>${t('exp')}</button><button class="btn gh" id=imp>${t('imp')}</button><button class="btn gh" id=rst>${t('rst')}</button></div>
- <p class="mut sm" style="margin-top:26px">Client ID: <code>${esc(CID())}</code></p><button class="btn gh" id=out style="margin-top:8px">${t('out')}</button>`;scrollTo(0,sc)}
+ <p class="mut sm" style="margin-top:26px">Client ID: <code>${esc(CID())}</code></p><button class="btn gh" id=out style="margin-top:8px">${t('out')}</button>
+ <p class=grp style="margin-top:30px">${t('ver')}</p><p style="font-size:17px;font-weight:600;font-variant-numeric:tabular-nums">${verText()}</p><button class="btn gh" id=chk style="margin-top:10px">${t('chk')}</button>`;scrollTo(0,sc)}
 function styleClick(b){const d=b.dataset;let ch=1;
  if(d.k)S[d.k]=d.v;else if(d.t)S[d.t]=!S[d.t];else if(d.acc){S.accent=d.acc;S.accentMode='fixed'}
  else if(b.id==='rst')S={...DEF,lang:S.lang,widgets:S.widgets};
  else if(b.id==='exp'){navigator.clipboard.writeText(JSON.stringify(S));toast(t('copied'));ch=0}
  else if(b.id==='imp'){const v=prompt(t('paste'));if(v!==null)try{S={...DEF,...JSON.parse(v)};S.widgets=S.widgets||structuredClone(DEF.widgets)}catch(x){toast(t('bad'))}ch=v!==null}
- else if(b.id==='out'){ls('skin.t',null);return boot()}else ch=0;
+ else if(b.id==='out'){ls('skin.t',null);return boot()}else if(b.id==='chk'){checkUpdate();ch=0}else ch=0;
  if(!ch)return;if(d.t==='autoplay')apFor=null;save();apply();if(d.k==='lang'||d.t==='lyrics')buildNav();if(S.lyrics&&P?.item)loadLy(P.item);vStyle()}
 E('app').addEventListener('click',e=>{
  const ly=e.target.closest('.ly');if(ly){const ms=+ly.dataset.ms;P.progress_ms=ms;tAt=Date.now();lyLast=-2;lastTouch=0;return cmd('PUT','/me/player/seek?position_ms='+ms)}
@@ -444,6 +446,7 @@ function drawQ(){const e=E('qb');if(!e)return;
  else{const L=myList();e.innerHTML=`<div class=wr style="margin:6px 0 8px"><button class="chip g" data-my=play>${svg('play')}${t('playAll')}</button><button class="chip g" data-my=apply>${t('apply')}</button><button class="chip g" data-my=clear>${t('clear')}</button></div>`+
   (L.length?L.map((x,i)=>`<div class=row2><button class=row data-myplay=${i}>${x.img?`<img src="${esc(x.img)}" alt="" loading=lazy>`:'<i></i>'}<div><b>${esc(x.name)}</b><span>${esc(x.artist)}</span></div></button><button class=ib2 data-myup=${i}>↑</button><button class=ib2 data-mydn=${i}>↓</button><button class=ib2 data-myrm=${i}>✕</button></div>`).join(''):`<p class=mut style="margin-top:14px;line-height:1.45">${t('myEmpty')}</p>`)}}
 /* autoplay: gdy kolejka się kończy, dokłada utwory z INNYCH albumów niż aktualny */
+const verText=()=>`v${VERSION} · ${BUILT.split('-').reverse().join('.')}`;
 const hist=()=>ls('skin.hist')||[];
 function remember(it){if(it.type!=='track')return;const h=hist().filter(x=>x!==it.id);h.push(it.id);ls('skin.hist',h.slice(-150))}
 async function apCheck(){const it=P?.item;if(!S.autoplay||!it||apBusy||apFor===it.id||P.repeat_state!=='off'||!P.is_playing)return;apBusy=1;apFor=it.id;
@@ -459,6 +462,12 @@ async function autoplay(){const it=P?.item,a=it?.artists?.[0];if(!it||it.type!==
  for(const x of items){if(al.has(x.album.id))continue;al.add(x.album.id);pick.push(x);if(pick.length>=3)break}
  for(const x of pick)await api('/me/player/queue?uri='+encodeURIComponent(x.uri),{method:'POST'});
  if(pick.length){ls('skin.apAlb',[...used,...pick.map(x=>x.album.id)].slice(-10));loadQ()}}
+async function checkUpdate(){toast(t('checking'));
+ try{const m=(await(await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
+  if(!m)return toast(t('updFail'));
+  if(m[1]===VERSION)return toast(t('upToDate'));
+  toast(t('updFound')+m[1]);setTimeout(()=>{location.href=location.pathname+'?v='+Date.now()},1300)}
+ catch(e){toast(t('updFail'))}}
 /* ---------- start ---------- */
 const NAV=['home','now','lyrics','queue','lib','find','style'],NL={home:'home',now:'now',lyrics:'lyrics',queue:'qbtn',lib:'lib',find:'find',style:'style'};
 function buildNav(){const n=E('tabs');n.hidden=false;
@@ -467,11 +476,11 @@ function buildNav(){const n=E('tabs');n.hidden=false;
 function setup(logged){E('tabs').hidden=true;E('mini').hidden=true;
  E('app').innerHTML=`<h2>Skin</h2><p class=mut style="line-height:1.5">${t('setupSub')}</p>
  ${logged?'':`<p class=grp>${t('cidLabel')}</p><input class="q g" id=cid placeholder="3f9a…" autocomplete=off value="${esc(CID()||'')}"><p class="sm mut">${t('redirLabel')}<br><code>${esc(redirect)}</code></p>`}
- <button class=btn id=go>${t('connect')}</button>`;
+ <button class=btn id=go>${t('connect')}</button><p class=vtag>${verText()}</p>`;
  E('go').onclick=()=>{if(!logged){const v=E('cid').value.trim();if(!v)return toast(t('enterCid'));localStorage.setItem('skin.cid',v)}login()}}
 async function boot(){apply();const u=new URLSearchParams(location.search);
  if(u.get('code')){try{await token({grant_type:'authorization_code',code:u.get('code'),redirect_uri:redirect,code_verifier:localStorage.getItem('skin.v')})}catch(e){toast(t('loginFail'))}}
- if(u.has('code')||u.has('error'))history.replaceState({},'',redirect);
+ if(u.has('code')||u.has('error')||u.has('v'))history.replaceState({},'',redirect);
  if(!CID())return setup();if(!ls('skin.t'))return setup(1);
  E('tabs').onclick=e=>{const b=e.target.closest('button');b&&show(b.dataset.t)};
  E('mini').onclick=e=>e.target.closest('#mpp')?togglePP():show('now');
